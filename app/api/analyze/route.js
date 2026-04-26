@@ -4,8 +4,8 @@ export async function POST() {
   const totalReviews = REVIEWS.length;
   const avgRating = (REVIEWS.reduce((s, r) => s + r.rating, 0) / totalReviews).toFixed(1);
 
-  const reviewsText = REVIEWS.map(
-    (r, i) => `[${i + 1}] Rating: ${r.rating}/5 | Date: ${r.date} | Review: ${r.review}`
+  const reviewsText = REVIEWS.slice(0, 40).map(
+    (r, i) => `[${i + 1}] R:${r.rating} ${r.review}`
   ).join("\n");
 
   const prompt = `You are a product analyst. Analyze these ${totalReviews} Groww app reviews from the last 8 weeks and generate a weekly pulse report.
@@ -109,7 +109,7 @@ Rules you must follow:
       "Authorization": `Bearer ${process.env.GROQ_API_KEY}`,
     },
     body: JSON.stringify({
-      model: "llama-3.1-8b-instant",
+      model: "llama-3.3-70b-versatile",
       messages: [
         {
           role: "system",
